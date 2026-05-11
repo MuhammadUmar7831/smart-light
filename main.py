@@ -7,6 +7,7 @@ import joblib
 
 from db import get_db
 from mqtt_comm import start_mqtt
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Smart Light IoT API")
 
@@ -14,6 +15,14 @@ model = joblib.load("ml/vehicle_model.pkl")
 
 # Start MQTT in background
 start_mqtt()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 # -------------------------
