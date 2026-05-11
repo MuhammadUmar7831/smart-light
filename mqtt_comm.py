@@ -65,7 +65,8 @@ def start_mqtt():
     client = mqtt.Client()
 
     client.username_pw_set(USERNAME, PASSWORD)
-    client.tls_set(tls_version=ssl.PROTOCOL_TLS)
+    client.tls_set()
+    client.tls_insecure_set(True)
 
     client.on_connect = on_connect
     client.on_message = on_message

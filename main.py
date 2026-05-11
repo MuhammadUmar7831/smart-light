@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Smart Light IoT API")
 
-model = joblib.load("ml/vehicle_model.pkl")
+model = joblib.load("vehicle_model.pkl")
 
 # Start MQTT in background
 start_mqtt()
@@ -36,9 +36,11 @@ class SensorData(BaseModel):
     brightness: int
     timestamp: datetime
 
+
 class PredictionInput(BaseModel):
     hour: int
     day_of_week: int
+
 
 # -------------------------
 # API ROUTES
