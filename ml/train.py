@@ -1,27 +1,36 @@
+# train_model.py
+
 import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score
 import joblib
 
-# Load dataset
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+# =========================================
+# LOAD DATASET
+# =========================================
+
 df = pd.read_csv("traffic_dataset.csv")
 
-# Features
+print("Dataset loaded")
+print(df.head())
+
+# =========================================
+# FEATURES & TARGET
+# =========================================
+
 X = df[[
     "hour",
-    "day_of_week",
-    "weekend",
-    "ldr",
-    "brightness",
-    "motion_duration",
-    "motion"
+    "day_of_week"
 ]]
 
-# Target
 y = df["is_vehicle"]
 
-# Split
+# =========================================
+# SPLIT DATA
+# =========================================
+
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -29,24 +38,42 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42
 )
 
-# Model
+# =========================================
+# CREATE MODEL
+# =========================================
+
 model = RandomForestClassifier(
     n_estimators=100,
     random_state=42
 )
 
-# Train
+# =========================================
+# TRAIN MODEL
+# =========================================
+
+print("\nTraining model...")
+
 model.fit(X_train, y_train)
 
-# Predict
+print("Training complete")
+
+# =========================================
+# TEST MODEL
+# =========================================
+
 predictions = model.predict(X_test)
 
-# Accuracy
 accuracy = accuracy_score(y_test, predictions)
 
-print(f"Accuracy: {accuracy * 100:.2f}%")
+print("\nAccuracy:", accuracy)
 
-# Save model
+print("\nClassification Report:")
+print(classification_report(y_test, predictions))
+
+# =========================================
+# SAVE MODEL
+# =========================================
+
 joblib.dump(model, "vehicle_model.pkl")
 
-print("Model saved successfully")
+print("\nModel saved as vehicle_model.pkl")

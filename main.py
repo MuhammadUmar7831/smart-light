@@ -36,15 +36,9 @@ class SensorData(BaseModel):
     brightness: int
     timestamp: datetime
 
-
 class PredictionInput(BaseModel):
     hour: int
     day_of_week: int
-    weekend: int
-    ldr: int
-    brightness: int
-    motion: int
-
 
 # -------------------------
 # API ROUTES
@@ -74,4 +68,4 @@ def predict(data: PredictionInput):
 
     result = model.predict(df)[0]
 
-    return {"is_vehicle": bool(result)}
+    return {"turn_on_light": bool(result)}
