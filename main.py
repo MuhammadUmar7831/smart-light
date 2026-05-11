@@ -7,6 +7,7 @@ from datetime import datetime
 import sqlite3
 from contextlib import contextmanager
 from typing import List
+import mqtt_comm
 
 app = FastAPI(title="Smart Light IoT API")
 model = joblib.load("ml/vehicle_model.pkl")
