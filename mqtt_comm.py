@@ -19,9 +19,9 @@ def save_sensor_data(payload):
         print("Received:", payload)
         # hour, day, result
 
-        motion = payload.get("motion")
-        ldr = payload.get("ldr")
-        brightness = payload.get("brightness")
+        day_of_week = payload.get("day_of_week")
+        hour = payload.get("hour")
+        turn_on_light = payload.get("turn_on_light")
 
         timestamp = payload.get("timestamp", datetime.now().isoformat())
 
@@ -31,11 +31,11 @@ def save_sensor_data(payload):
             cursor.execute(
                 """
                 INSERT INTO sensor_data (
-                    motion, ldr, brightness, timestamp
+                    day_of_week, hour, turn_on_light, timestamp
                 )
                 VALUES (?, ?, ?, ?)
             """,
-                (motion, ldr, brightness, timestamp),
+                (day_of_week, hour, turn_on_light, timestamp),
             )
 
             conn.commit()

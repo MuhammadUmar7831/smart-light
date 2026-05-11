@@ -11,9 +11,9 @@ def init_db():
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS sensor_data (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            motion BOOLEAN NOT NULL,
-            ldr INTEGER NOT NULL,
-            brightness INTEGER NOT NULL,
+            day_of_week INTEGER NOT NULL,
+            hour INTEGER NOT NULL,
+            turn_on_light BOOLEAN NOT NULL,
             timestamp TEXT NOT NULL
         )
     """)

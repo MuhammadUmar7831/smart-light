@@ -5,30 +5,41 @@
     <title>Smart Light Dashboard</title>
 
     <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
 </head>
 
 <body class="bg-dark text-light">
 
 <div class="container py-5">
 
-    <h2 class="mb-4 text-center">💡 Smart Light Sensor Dashboard</h2>
+    <h2 class="text-center mb-4">
+        💡 Smart Light Dashboard
+    </h2>
 
-    <div class="card bg-secondary text-white">
+    <div class="card bg-secondary text-white shadow-lg">
         <div class="card-body">
 
-            <button class="btn btn-light mb-3" onclick="loadData()">
-                🔄 Refresh Data
-            </button>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4>Sensor Activity</h4>
 
-            <table class="table table-dark table-striped">
+                <button
+                    class="btn btn-light"
+                    onclick="loadData()"
+                >
+                    🔄 Refresh
+                </button>
+            </div>
+
+            <table class="table table-dark table-striped table-hover align-middle">
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Motion</th>
-                        <th>LDR</th>
-                        <th>Brightness</th>
+                        <th>Day</th>
+                        <th>Hour</th>
+                        <th>Light Status</th>
                         <th>Timestamp</th>
                     </tr>
                 </thead>
@@ -46,37 +57,60 @@
 
 const API_URL = "http://127.0.0.1:8000/sensor-data";
 
+const DAYS = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+];
+
 async function loadData() {
 
     try {
-        const res = await fetch(API_URL);
-        const data = await res.json();
+
+        const response = await fetch(API_URL);
+
+        const data = await response.json();
 
         const table = document.getElementById("dataTable");
+
         table.innerHTML = "";
 
         data.forEach(row => {
 
-            const motionText = row.motion == 1 ? "🟢 Motion" : "⚪ No Motion";
+            const dayName = DAYS[row.day_of_week];
+
+            const lightStatus =
+                row.turn_on_light == 1
+                    ? "🟢 ON"
+                    : "⚪ OFF";
 
             table.innerHTML += `
                 <tr>
                     <td>${row.id}</td>
-                    <td>${motionText}</td>
-                    <td>${row.ldr}</td>
-                    <td>${row.brightness}</td>
+                    <td>${dayName}</td>
+                    <td>${row.hour}:00</td>
+                    <td>${lightStatus}</td>
                     <td>${row.timestamp}</td>
                 </tr>
             `;
         });
 
     } catch (error) {
-        console.log("Error loading data:", error);
+
+        console.error("Error loading data:", error);
+
     }
 }
 
-// Auto load on page open
+// Load immediately
 loadData();
+
+// Auto refresh every 5 seconds
+setInterval(loadData, 5000);
 
 </script>
 
