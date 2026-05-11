@@ -25,10 +25,10 @@ app.add_middleware(
 )
 
 
-
 # -------------------------
 # MODELS
 # -------------------------
+
 
 class SensorData(BaseModel):
     motion: bool
@@ -50,6 +50,7 @@ class PredictionInput(BaseModel):
 # API ROUTES
 # -------------------------
 
+
 @app.get("/")
 def root():
     return {"message": "Smart Light API running"}
@@ -68,6 +69,7 @@ def get_data():
 
 @app.post("/predict")
 def predict(data: PredictionInput):
+    # hour (24h), day(1,2,3,..)
     df = pd.DataFrame([data.dict()])
 
     result = model.predict(df)[0]
